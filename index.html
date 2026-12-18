@@ -97,6 +97,11 @@ footer small{opacity:.7;font-size:12px}
   .dos{grid-template-columns:1fr}
   .head nav{display:none}
 }
+.band{background:var(--sunk);border-bottom:1px solid var(--line)}
+.hero{grid-template-columns:1fr;justify-items:center;text-align:center;padding-block:clamp(56px,10vw,104px) clamp(48px,8vw,88px);gap:40px}
+.hero h1{max-width:16ch;margin-inline:auto;font-size:clamp(40px,6vw,76px);line-height:1}
+.hero .lead{margin-inline:auto}
+.hero .form{width:100%;max-width:440px;text-align:left;background:#fff}
 </style>
 </head>
 <body>
@@ -115,7 +120,7 @@ footer small{opacity:.7;font-size:12px}
 </header>
 
 <main id="inicio">
-  <section class="wrap hero">
+  <section class="band"><div class="wrap hero">
     <div>
       <p class="up" style="color:var(--muted);margin-bottom:16px">La elegancia se comparte</p>
       <h1>Un vestido para cada evento, prestado por otra chica</h1>
@@ -131,7 +136,7 @@ footer small{opacity:.7;font-size:12px}
       <p class="msg" id="msg" role="status" aria-live="polite"></p>
       <p class="note">Al apuntarte aceptas nuestra <a href="https://circulogala.netlify.app/#privacidad">política de privacidad</a>. Puedes darte de baja cuando quieras.</p>
     </form>
-  </section>
+  </div></section>
 
   <section class="wrap block" id="como-funciona" aria-labelledby="h-como">
     <h2 id="h-como">Cómo funciona</h2>
