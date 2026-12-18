@@ -22,12 +22,12 @@ h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance}
 p{margin:0}
 .wrap{width:100%;max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .up{text-transform:uppercase;letter-spacing:.12em;font-size:12px;font-family:var(--display);font-weight:500}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 26px;border:1px solid var(--fg);background:var(--fg);color:#fff;font-family:var(--display);font-weight:500;font-size:13px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;cursor:pointer}
-.btn:hover{background:transparent;color:var(--fg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:12px 22px;border:1px solid var(--fg);background:#F3F1EA;color:var(--fg);font-family:var(--display);font-weight:500;font-size:13px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--fg);color:#fff}
 .btn:disabled{opacity:.6;cursor:default}
 :focus-visible{outline:2px solid var(--fg);outline-offset:3px}
 
-.promo{background:var(--sunk);text-align:center;padding:10px 16px}
+.promo{background:#EEF2A8;color:#1E1E1E;text-align:center;padding:10px 16px}
 .head{border-bottom:1px solid var(--line)}
 .head .wrap{display:flex;align-items:center;justify-content:space-between;min-height:68px}
 .logo{font-family:var(--display);text-decoration:none;text-transform:uppercase;font-size:20px;letter-spacing:.22em;line-height:1}
@@ -70,7 +70,7 @@ p{margin:0}
 .faq details[open] summary::after{content:"–"}
 .faq details p{margin-top:10px;color:var(--muted);max-width:62ch}
 
-footer{background:var(--fg);color:#fff;padding-block:44px;padding-bottom:calc(44px + env(safe-area-inset-bottom,0px))}
+footer{background:var(--sunk);color:var(--fg);padding-block:44px;padding-bottom:calc(44px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
 footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
 footer .legal{display:flex;gap:20px;flex-wrap:wrap;font-size:13px}
 footer .legal a{opacity:.8}
@@ -117,7 +117,7 @@ footer small{opacity:.7;font-size:12px}
 <main id="inicio">
   <section class="wrap hero">
     <div>
-      <p class="up" style="color:var(--muted);margin-bottom:16px">Armario compartido entre mujeres</p>
+      <p class="up" style="color:var(--muted);margin-bottom:16px">La elegancia se comparte</p>
       <h1>Un vestido para cada evento, prestado por otra chica</h1>
       <p class="lead">Alquila vestidos de otras mujeres para bodas, comuniones y fiestas. Y presta el tuyo cuando no lo uses. Todo entre personas, con prendas revisadas antes de publicarse.</p>
     </div>
@@ -204,7 +204,7 @@ footer small{opacity:.7;font-size:12px}
   <div class="wrap">
     <div>
       <p class="up">Círculo Gala</p>
-      <small>© 2026 · Hecho en Madrid</small>
+      <small>© 2026 Círculo Gala · Alquila tu armario · circulogalaclub@gmail.com</small>
     </div>
     <div class="legal">
       <a href="https://circulogala.netlify.app/#privacidad">Privacidad</a>
