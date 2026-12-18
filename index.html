@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Círculo Gala · Lista de espera</title>
+<meta name="description" content="Círculo Gala es el armario compartido entre mujeres. Apúntate a la lista de espera y sé de las primeras en entrar.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Jost:wght@300;400;500;600;700&display=swap">
+<style>
+:root{
+  --fg:#1E1E1E; --muted:#5c5852; --bg:#ffffff; --sunk:#F3F1EA; --line:#E4DFD2; --bad:#a8322b; --ok:#2f6b47;
+  --display:"Jost",system-ui,-apple-system,"Segoe UI",sans-serif; --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6;padding-top:env(safe-area-inset-top,0px)}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance}
+p{margin:0}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.up{text-transform:uppercase;letter-spacing:.12em;font-size:12px;font-family:var(--display);font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 26px;border:1px solid var(--fg);background:var(--fg);color:#fff;font-family:var(--display);font-weight:500;font-size:13px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;cursor:pointer}
+.btn:hover{background:transparent;color:var(--fg)}
+.btn:disabled{opacity:.6;cursor:default}
+:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+
+.promo{background:var(--sunk);text-align:center;padding:10px 16px}
+.head{border-bottom:1px solid var(--line)}
+.head .wrap{display:flex;align-items:center;justify-content:space-between;min-height:68px}
+.logo{font-family:var(--display);text-decoration:none;text-transform:uppercase;font-size:20px;letter-spacing:.22em;line-height:1}
+.logo b{font-weight:700}
+.head nav a{font-family:var(--display);text-transform:uppercase;letter-spacing:.12em;font-size:13px;text-decoration:none;color:var(--muted)}
+.head nav a:hover{color:var(--fg)}
+
+.hero{padding-block:72px 64px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
+.hero h1{font-size:clamp(38px,5.4vw,64px);line-height:1.02;text-transform:uppercase;letter-spacing:.02em}
+.hero .lead{margin-top:20px;max-width:46ch;color:var(--muted);font-size:17px}
+.form{background:var(--bg);border:1px solid var(--line);padding:28px;display:grid;gap:14px}
+.form h2{font-size:22px;text-transform:uppercase;letter-spacing:.06em}
+.form label{font-size:14px;color:var(--muted)}
+.form input{width:100%;min-height:48px;padding:12px 14px;border:1px solid var(--line);background:#fff;font:inherit;color:var(--fg)}
+.form input:focus{outline:2px solid var(--fg);outline-offset:1px}
+.note{font-size:13px;color:var(--muted)}
+.msg{font-size:14px;min-height:1.4em}
+.msg.ok{color:var(--ok)}
+.msg.bad{color:var(--bad)}
+
+.block{padding-block:64px;border-top:1px solid var(--line)}
+.block h2{font-size:clamp(24px,3vw,34px);text-transform:uppercase;letter-spacing:.05em;margin-bottom:28px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.step{border:1px solid var(--line);padding:24px;display:grid;gap:10px;align-content:start}
+.step span{font-family:var(--display);font-size:13px;color:var(--muted)}
+.step h3{font-size:18px;text-transform:uppercase;letter-spacing:.06em}
+.step p{color:var(--muted);font-size:15px}
+
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.dos > div{background:var(--bg);border:1px solid var(--line);padding:32px;display:grid;gap:12px;align-content:start}
+.dos h3{font-size:20px;text-transform:uppercase;letter-spacing:.06em}
+.dos ul{margin:0;padding-left:18px;color:var(--muted);display:grid;gap:6px;font-size:15px}
+
+.faq{display:grid;gap:0;max-width:760px}
+.faq details{border-top:1px solid var(--line);padding:16px 0}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;font-family:var(--display);text-transform:uppercase;letter-spacing:.06em;font-size:14px;font-weight:500}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:22px;font-weight:300}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin-top:10px;color:var(--muted);max-width:62ch}
+
+footer{background:var(--fg);color:#fff;padding-block:44px;padding-bottom:calc(44px + env(safe-area-inset-bottom,0px))}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+footer .legal{display:flex;gap:20px;flex-wrap:wrap;font-size:13px}
+footer .legal a{opacity:.8}
+footer small{opacity:.7;font-size:12px}
+
+.ejemplos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.ej{display:grid;gap:10px;min-width:0}
+.ej .box{aspect-ratio:3/4;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center}
+.ej .box svg{width:56%;height:auto}
+.ej h3{font-size:15px;text-transform:uppercase;letter-spacing:.06em;font-weight:400}
+.ej small{font-size:12px;color:var(--muted)}
+.calc{margin-top:28px;background:var(--bg);border:1px solid var(--line);padding:24px;display:grid;gap:16px;max-width:640px}
+.calc label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-family:var(--display);text-transform:uppercase;letter-spacing:.08em;font-size:13px}
+.calc output{font-size:30px;font-weight:300;text-transform:none;letter-spacing:0}
+.calc input[type=range]{width:100%;accent-color:var(--fg)}
+.res2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.res2 div{background:transparent;border-bottom:1px solid var(--line);padding:10px 0;display:grid;min-width:0}
+.res2 small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.res2 b{font-weight:300;font-size:24px}
+@media (max-width:860px){.ejemplos{grid-template-columns:1fr 1fr}.res2{grid-template-columns:1fr}}
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;padding-block:44px 40px;gap:32px}
+  .steps{grid-template-columns:1fr}
+  .dos{grid-template-columns:1fr}
+  .head nav{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="promo up">Lista de espera abierta · el lanzamiento está previsto para 2027</div>
+
+<header class="head">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="Círculo Gala"><span>Círculo</span> <b>Gala</b></a>
+    <nav aria-label="Secciones">
+      <a href="#como-funciona">Cómo funciona</a>&nbsp;&nbsp;&nbsp;
+      <a href="#para-ti">Para tu armario</a>&nbsp;&nbsp;&nbsp;
+      <a href="#preguntas">Preguntas</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="wrap hero">
+    <div>
+      <p class="up" style="color:var(--muted);margin-bottom:16px">Armario compartido entre mujeres</p>
+      <h1>Un vestido para cada evento, prestado por otra chica</h1>
+      <p class="lead">Alquila vestidos de otras mujeres para bodas, comuniones y fiestas. Y presta el tuyo cuando no lo uses. Todo entre personas, con prendas revisadas antes de publicarse.</p>
+    </div>
+
+    <form class="form" id="lista" novalidate>
+      <h2>Apúntate a la lista de espera</h2>
+      <p class="note">Te avisaremos antes que a nadie cuando abramos. No tiene coste.</p>
+      <label for="email">Tu correo electrónico</label>
+      <input id="email" name="email" type="email" autocomplete="email" placeholder="nombre@correo.com" required>
+      <button class="btn" type="submit" id="enviar">Quiero estar en la lista</button>
+      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+      <p class="note">Al apuntarte aceptas nuestra <a href="https://circulogala.netlify.app/#privacidad">política de privacidad</a>. Puedes darte de baja cuando quieras.</p>
+    </form>
+  </section>
+
+  <section class="wrap block" id="como-funciona" aria-labelledby="h-como">
+    <h2 id="h-como">Cómo funciona</h2>
+    <div class="steps">
+      <div class="step"><span>01</span><h3>Busca por fecha</h3><p>Ves qué prendas están libres el día de tu evento y en tu talla.</p></div>
+      <div class="step"><span>02</span><h3>Reserva</h3><p>Eliges las fechas y pagas online. La dueña confirma la solicitud antes de enviar nada.</p></div>
+      <div class="step"><span>03</span><h3>Recíbelo y devuélvelo</h3><p>La dueña lo envía con etiqueta de envío. Tú lo devuelves en la fecha acordada.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap block" aria-labelledby="h-ej">
+    <h2 id="h-ej">Vestidos de ejemplo</h2>
+    <div class="ejemplos"><article class="ej"><div class="box"><svg viewBox="0 0 120 160" aria-hidden="true"><path d="M48 14h24l4 18 10 6-8 10 20 96H22l20-96-8-10 10-6z" fill="#1E1E1E"/></svg></div><h3>Midi de satén</h3><small>Ejemplo ilustrado · no es una prenda disponible</small></article><article class="ej"><div class="box"><svg viewBox="0 0 120 160" aria-hidden="true"><path d="M50 12h20l3 22 12 10-6 8 30 98H11l30-98-6-8 12-10z" fill="#5c5852"/></svg></div><h3>Largo fluido</h3><small>Ejemplo ilustrado · no es una prenda disponible</small></article><article class="ej"><div class="box"><svg viewBox="0 0 120 160" aria-hidden="true"><path d="M46 14l8 10h12l8-10 6 10-6 8 10 20-4 50H40l-4-50 10-20-6-8z" fill="#A8A399"/></svg></div><h3>Cóctel de tirantes</h3><small>Ejemplo ilustrado · no es una prenda disponible</small></article><article class="ej"><div class="box"><svg viewBox="0 0 120 160" aria-hidden="true"><path d="M50 14h20l14 16 8 46-6 6 4 52H30l4-52-6-6 8-46z" fill="#E4DFD2"/><path d="M24 30l-6 40 8-4z M96 30l6 40-8-4z" fill="#5c5852"/></svg></div><h3>Manga de plumas</h3><small>Ejemplo ilustrado · no es una prenda disponible</small></article></div>
+    <p class="note" style="margin-top:14px">Son dibujos para mostrar cómo se verán las fichas. No son prendas reales ni se pueden alquilar.</p>
+  </section>
+
+  <section class="wrap block" id="para-ti" aria-labelledby="h-para">
+    <h2 id="h-para">Para ti, sea cual sea tu caso</h2>
+    <div class="dos">
+      <div>
+        <h3>Si buscas vestido para tu evento</h3>
+        <ul>
+          <li>Eliges la fecha del evento y tu talla, y ves qué vestidos están libres.</li>
+          <li>Reservas y pagas online.</li>
+          <li>Te lo envían a casa con etiqueta de envío.</li>
+          <li>Lo devuelves en la fecha acordada.</li>
+        </ul>
+        <p style="color:var(--muted);font-size:15px">Pagas el alquiler que fija la dueña, la limpieza de 5 €, la tarifa de servicio y el envío de ida y vuelta.</p>
+      </div>
+      <div>
+        <h3>Si tienes vestidos que ya no usas</h3>
+        <p style="color:var(--muted)">Súbelos a la web, fija el precio de alquiler y decide cuándo están disponibles. Cada prenda se revisa antes de publicarse, en un máximo de 3 días.</p>
+      </div>
+      <div>
+        <h3>Lo que ofrecemos a las dueñas</h3>
+        <ul>
+          <li>Tú decides el precio y las fechas.</li>
+          <li>Recibes el pago de tus alquileres en tu cuenta bancaria.</li>
+          <li>Las prendas se revisan antes de publicarse.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="calc" aria-labelledby="h-calc">
+      <h3 id="h-calc" style="font-size:18px;text-transform:uppercase;letter-spacing:.06em;font-weight:400">Calcula lo que recibirías</h3>
+      <label for="precio"><span>Precio de alquiler que pones</span><output id="precioOut">40 €</output></label>
+      <input id="precio" type="range" min="10" max="150" step="5" value="40" aria-describedby="fino">
+      <div class="res2">
+        <div><small>La clienta paga</small><b id="alq">40 €</b></div>
+        <div><small>Tú recibes</small><b id="tu">35 €</b></div>
+        <div><small>Limpieza (es tuya)</small><b>5 €</b></div>
+      </div>
+      <p class="note" id="fino">Tú recibes el 75 % del alquiler más los 5 € de limpieza. La clienta paga además el envío y la tarifa de servicio, que no forman parte de tu cobro.</p>
+    </div>
+  </section>
+
+  <section class="wrap block" id="preguntas" aria-labelledby="h-faq">
+    <h2 id="h-faq">Preguntas frecuentes</h2>
+    <div class="faq">
+      <details><summary>¿Cuándo abrís?</summary><p>El lanzamiento está previsto para 2027. Las personas de la lista de espera serán las primeras en entrar, y te avisaremos por correo.</p></details>
+      <details><summary>¿Cuánto cuesta alquilar un vestido?</summary><p>Lo fija cada dueña. Además pagas la limpieza de 5 €, la tarifa de servicio y el envío de ida y vuelta. Verás el desglose completo antes de reservar.</p></details>
+      <details><summary>¿Cómo devuelvo el vestido?</summary><p>Lo envías de vuelta en la fecha acordada, con la etiqueta de envío. El envío de vuelta lo pagas tú.</p></details>
+      <details><summary>¿Quién puede usar Círculo Gala?</summary><p>Ahora mismo, solo prendas de mujer, alquiladas y subidas por mujeres.</p></details>
+      <details><summary>¿Tengo que pagar algo por apuntarme?</summary><p>No. Apuntarte a la lista es gratis y no te compromete a nada.</p></details>
+      <details><summary>¿Qué recibo al apuntarme?</summary><p>Un correo de confirmación con tu código de bienvenida para el Club, que se podrá usar cuando abramos.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p class="up">Círculo Gala</p>
+      <small>© 2026 · Hecho en Madrid</small>
+    </div>
+    <div class="legal">
+      <a href="https://circulogala.netlify.app/#privacidad">Privacidad</a>
+      <a href="https://circulogala.netlify.app/#cookies">Cookies</a>
+      <a href="https://circulogala.netlify.app/#aviso-legal">Aviso legal</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var form=document.getElementById("lista"), input=document.getElementById("email"),
+      msg=document.getElementById("msg"), btn=document.getElementById("enviar");
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    var v=input.value.trim().toLowerCase();
+    msg.className="msg";
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){
+      msg.classList.add("bad");
+      msg.textContent="Escribe un correo válido, por ejemplo nombre@correo.com.";
+      return;
+    }
+    btn.disabled=true; msg.textContent="Enviando…";
+    fetch("https://circulogala.netlify.app/.netlify/functions/club-suscribir",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({email:v,newsletter:true})
+    }).then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d};});})
+      .then(function(x){
+        if(!x.ok) throw new Error(x.d && x.d.error ? x.d.error : "Error");
+        input.value="";
+        msg.classList.add("ok");
+        msg.textContent="¡Listo! Te hemos apuntado. Revisa tu correo.";
+      })
+      .catch(function(err){
+        msg.classList.add("bad");
+        msg.textContent=err.message||"No se ha podido apuntar tu correo. Inténtalo más tarde.";
+      })
+      .finally(function(){btn.disabled=false;});
+  });
+})();
+</script>
+<script>
+(function(){
+  var r=document.getElementById("precio");
+  var fmt=function(n){return (Math.round(n*100)/100).toLocaleString("es-ES",{maximumFractionDigits:2})+" €";};
+  function calc(){
+    var p=+r.value, tu=p*0.75+5;
+    document.getElementById("precioOut").textContent=fmt(p);
+    document.getElementById("alq").textContent=fmt(p);
+    document.getElementById("tu").textContent=fmt(tu);
+  }
+  r.addEventListener("input",calc); calc();
+})();
+</script>
+</body>
+</html>
