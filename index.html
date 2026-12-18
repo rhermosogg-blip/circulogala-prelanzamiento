@@ -231,7 +231,7 @@ footer small{opacity:.7;font-size:12px}
     fetch("https://circulogala.netlify.app/.netlify/functions/club-suscribir",{
       method:"POST",
       headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({email:v,newsletter:true})
+      body:JSON.stringify({email:v,newsletter:true,origen:"lista"})
     }).then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d};});})
       .then(function(x){
         if(!x.ok) throw new Error(x.d && x.d.error ? x.d.error : "Error");
