@@ -86,16 +86,7 @@ footer small{opacity:.7;font-size:12px}
 .ej .box svg{width:44%;height:auto}
 .ej h3{font-size:14px;text-transform:uppercase;letter-spacing:.08em;font-weight:500;margin-top:4px}
 .ej small{font-size:12px;color:var(--muted)}
-.calc{margin-top:16px;background:var(--sunk);padding:28px;display:grid;gap:20px}
-.calc h3{font-size:18px;text-transform:uppercase;letter-spacing:.06em;font-weight:400;margin:0}
-.calc label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-family:var(--display);text-transform:uppercase;letter-spacing:.08em;font-size:13px}
-.calc output{font-size:30px;font-weight:300;text-transform:none;letter-spacing:0}
-.calc input[type=range]{width:100%;accent-color:var(--fg)}
-.res2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.res2 div{background:transparent;border-bottom:1px solid var(--line);padding:10px 0;display:grid;min-width:0}
-.res2 small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.res2 b{font-weight:300;font-size:24px}
-@media (max-width:860px){.ejemplos{grid-template-columns:1fr 1fr}.res2{grid-template-columns:1fr}}
+@media (max-width:860px){.ejemplos{grid-template-columns:1fr 1fr}}
 @media (max-width:860px){
   .hero{grid-template-columns:1fr;padding-block:44px 40px;gap:32px}
   .steps{grid-template-columns:1fr}
@@ -182,17 +173,6 @@ footer small{opacity:.7;font-size:12px}
           <li>Recibes el pago de tus alquileres en tu cuenta bancaria.</li>
           <li>Revisamos cada prenda antes de publicarla, en 3 días como máximo.</li>
         </ul>
-        <div class="calc" aria-labelledby="h-calc">
-          <h3 id="h-calc">Calcula lo que recibirías</h3>
-          <label for="precio"><span>Precio de alquiler que pones</span><output id="precioOut">40 €</output></label>
-          <input id="precio" type="range" min="10" max="150" step="5" value="40" aria-describedby="fino">
-          <div class="res2">
-            <div><small>La clienta paga</small><b id="alq">40 €</b></div>
-            <div><small>Tú recibes</small><b id="tu">35 €</b></div>
-            <div><small>Limpieza (es tuya)</small><b>5 €</b></div>
-          </div>
-          <p class="note" id="fino">Tú recibes el 75 % del alquiler y los 5 € de limpieza. El envío y la tasa de gestión no son parte de tu cobro.</p>
-        </div>
       </div>
     </div>
   </section>
@@ -200,12 +180,12 @@ footer small{opacity:.7;font-size:12px}
   <section class="wrap block" id="preguntas" aria-labelledby="h-faq">
     <h2 id="h-faq">Preguntas frecuentes</h2>
     <div class="faq">
-      <details><summary>¿Cuándo empieza?</summary><p>Está previsto para febrero de 2027. Entrarás antes si estás en la lista, y te avisamos por correo.</p></details>
-      <details><summary>¿Cuánto cuesta alquilar un vestido?</summary><p>Lo pone cada dueña. Antes de reservar verás el total: alquiler, tasa de gestión, envío de ida y, si hace falta, 5 € de limpieza.</p></details>
-      <details><summary>¿Cómo devuelvo el vestido?</summary><p>Lo devuelves en la fecha acordada con la etiqueta que descargas desde tu alquiler. El envío de vuelta lo pagamos nosotras. Si es por talla, pagas ida y vuelta.</p></details>
-      <details><summary>¿Quién puede usar Círculo Gala?</summary><p>Por ahora, solo prendas de mujer, subidas y alquiladas por mujeres.</p></details>
+      <details><summary>¿Cuándo empieza?</summary><p>Está previsto para febrero de 2027. Si te apuntas ahora, entras antes y te avisamos por correo.</p></details>
+      <details><summary>¿Cuánto cuesta alquilar un vestido?</summary><p>Lo pone cada dueña. Antes de reservar ves el total: alquiler, tasa de gestión (5 % del alquiler), envío de ida y, si hace falta, 5 € de limpieza.</p></details>
+      <details><summary>¿Cómo devuelvo el vestido?</summary><p>Lo envías en la fecha acordada, con la etiqueta que descargas desde tu alquiler. El envío de vuelta lo pagamos nosotras. Si no te vale la talla, pagas ida y vuelta.</p></details>
+      <details><summary>¿Para quién es Círculo Gala?</summary><p>Por ahora, solo para mujeres: se alquilan y se prestan vestidos entre chicas.</p></details>
       <details><summary>¿Tengo que pagar algo por apuntarme?</summary><p>No. Apuntarte es gratis y no te compromete a nada.</p></details>
-      <details><summary>¿Qué recibo al apuntarme?</summary><p>Un correo con tu código: 10 % de descuento en tu primer pedido. Lo podrás usar cuando abramos.</p></details>
+      <details><summary>¿Qué recibo al apuntarme?</summary><p>Un correo con tu código: 10 % de descuento en tu primer alquiler. Lo usas cuando abramos.</p></details>
     </div>
   </section>
 </main>
@@ -255,19 +235,6 @@ footer small{opacity:.7;font-size:12px}
       })
       .finally(function(){btn.disabled=false;});
   });
-})();
-</script>
-<script>
-(function(){
-  var r=document.getElementById("precio");
-  var fmt=function(n){return (Math.round(n*100)/100).toLocaleString("es-ES",{maximumFractionDigits:2})+" €";};
-  function calc(){
-    var p=+r.value, tu=p*0.75+5;
-    document.getElementById("precioOut").textContent=fmt(p);
-    document.getElementById("alq").textContent=fmt(p);
-    document.getElementById("tu").textContent=fmt(tu);
-  }
-  r.addEventListener("input",calc); calc();
 })();
 </script>
 </body>
