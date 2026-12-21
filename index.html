@@ -56,7 +56,8 @@ p{margin:0}
 .step h3{font-size:18px;text-transform:uppercase;letter-spacing:.06em}
 .step p{color:var(--muted);font-size:15px}
 
-.dos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px}
+.dos .etiqueta{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0}
 .dos > div{display:grid;gap:12px;align-content:start;min-width:0}
 .dos h3{font-size:18px;font-weight:400;letter-spacing:.01em}
 .dos ul{margin:0;padding:0;list-style:none;color:var(--muted);display:grid;font-size:15px}
@@ -85,7 +86,7 @@ footer small{opacity:.7;font-size:12px}
 .ej .box svg{width:44%;height:auto}
 .ej h3{font-size:14px;text-transform:uppercase;letter-spacing:.08em;font-weight:500;margin-top:4px}
 .ej small{font-size:12px;color:var(--muted)}
-.calc{margin-top:48px;background:var(--sunk);padding:32px;display:grid;gap:20px}
+.calc{margin-top:16px;background:var(--sunk);padding:28px;display:grid;gap:20px}
 .calc h3{font-size:18px;text-transform:uppercase;letter-spacing:.06em;font-weight:400;margin:0}
 .calc label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-family:var(--display);text-transform:uppercase;letter-spacing:.08em;font-size:13px}
 .calc output{font-size:30px;font-weight:300;text-transform:none;letter-spacing:0}
@@ -161,8 +162,9 @@ footer small{opacity:.7;font-size:12px}
   <section class="wrap block" id="para-ti" aria-labelledby="h-para">
     <h2 id="h-para">Para ti</h2>
     <div class="dos">
-      <div>
-        <h3>Si buscas vestido para tu evento</h3>
+      <div class="parte">
+        <p class="etiqueta">Si eres compradora</p>
+        <h3>Buscas vestido para tu evento</h3>
         <ul>
           <li>Eliges la fecha y tu talla. Ves qué vestidos están libres.</li>
           <li>Reservas y pagas online.</li>
@@ -171,29 +173,27 @@ footer small{opacity:.7;font-size:12px}
         </ul>
         <p class="nota">Pagas el alquiler, la tasa de gestión, el envío de ida y, si hace falta, 5 € de limpieza.</p>
       </div>
-      <div>
-        <h3>Si tienes vestidos que ya no usas</h3>
-        <p class="nota">Súbelos, pon tu precio y elige cuándo están disponibles. Revisamos cada prenda antes de publicarla, en 3 días como máximo.</p>
-      </div>
-      <div>
-        <h3>Lo que ofrecemos a las dueñas</h3>
+      <div class="parte">
+        <p class="etiqueta">Si eres dueña</p>
+        <h3>Tienes vestidos que ya no usas</h3>
         <ul>
-          <li>Tú decides el precio y las fechas.</li>
+          <li>Súbelos y pon tu precio.</li>
+          <li>Eliges cuándo están disponibles.</li>
           <li>Recibes el pago de tus alquileres en tu cuenta bancaria.</li>
-          <li>Las prendas se revisan antes de publicarse.</li>
+          <li>Revisamos cada prenda antes de publicarla, en 3 días como máximo.</li>
         </ul>
+        <div class="calc" aria-labelledby="h-calc">
+          <h3 id="h-calc">Calcula lo que recibirías</h3>
+          <label for="precio"><span>Precio de alquiler que pones</span><output id="precioOut">40 €</output></label>
+          <input id="precio" type="range" min="10" max="150" step="5" value="40" aria-describedby="fino">
+          <div class="res2">
+            <div><small>La clienta paga</small><b id="alq">40 €</b></div>
+            <div><small>Tú recibes</small><b id="tu">35 €</b></div>
+            <div><small>Limpieza (es tuya)</small><b>5 €</b></div>
+          </div>
+          <p class="note" id="fino">Tú recibes el 75 % del alquiler y los 5 € de limpieza. El envío y la tasa de gestión no son parte de tu cobro.</p>
+        </div>
       </div>
-    </div>
-    <div class="calc" aria-labelledby="h-calc">
-      <h3 id="h-calc">Calcula lo que recibirías</h3>
-      <label for="precio"><span>Precio de alquiler que pones</span><output id="precioOut">40 €</output></label>
-      <input id="precio" type="range" min="10" max="150" step="5" value="40" aria-describedby="fino">
-      <div class="res2">
-        <div><small>La clienta paga</small><b id="alq">40 €</b></div>
-        <div><small>Tú recibes</small><b id="tu">35 €</b></div>
-        <div><small>Limpieza (es tuya)</small><b>5 €</b></div>
-      </div>
-      <p class="note" id="fino">Tú recibes el 75 % del alquiler y los 5 € de limpieza. El envío y la tasa de gestión no son parte de tu cobro.</p>
     </div>
   </section>
 
