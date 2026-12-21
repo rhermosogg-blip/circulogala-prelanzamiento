@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Círculo Gala · Lista de espera</title>
 <meta name="description" content="Círculo Gala es el armario compartido entre mujeres. Apúntate a la lista de espera y sé de las primeras en entrar.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Círculo Gala">
+<meta property="og:title" content="Círculo Gala · Lista de espera">
+<meta property="og:description" content="El armario compartido entre mujeres. Apúntate y sé de las primeras en entrar.">
+<meta property="og:url" content="https://prelanzamientociruclogala.netlify.app/">
+<meta property="og:image" content="https://prelanzamientociruclogala.netlify.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -99,6 +109,7 @@ footer small{opacity:.7;font-size:12px}
 .hero .lead{margin-inline:auto}
 .hero .form{width:100%;max-width:440px;text-align:left;background:var(--sunk);border:1px solid #CFC8B6;padding:20px;gap:10px}
 .hero .form h2{font-size:18px}
+#apuntate .form{max-width:480px;margin-inline:auto}
 .hero .lead{font-size:16px}
 </style>
 </head>
@@ -189,6 +200,17 @@ footer small{opacity:.7;font-size:12px}
       <details><summary>¿Tengo que lavar el vestido antes de devolverlo?</summary><p>No, tranquila. Lo devuelves tal cual. Si la etiqueta pide tintorería, pagas 5 € y la dueña se encarga de llevarlo a limpiar, porque es quien mejor conoce su vestido.</p></details>
     </div>
   </section>
+  <section class="wrap block" id="apuntate" aria-labelledby="h-cierre">
+    <form class="form" id="lista2" novalidate>
+      <h2 id="h-cierre">¿Quieres entrar antes que nadie?</h2>
+      <p class="note">Apúntate y te avisamos antes que a nadie cuando abramos. Es gratis.</p>
+      <label for="email2">Tu correo electrónico</label>
+      <input id="email2" name="email" type="email" autocomplete="email" placeholder="nombre@correo.com" required>
+      <button class="btn" type="submit" id="enviar2">Quiero estar en la lista</button>
+      <p class="msg" id="msg2" role="status" aria-live="polite"></p>
+      <p class="note">Al apuntarte aceptas nuestra <a href="https://circulogala.netlify.app/#privacidad">política de privacidad</a>. Puedes darte de baja cuando quieras.</p>
+    </form>
+  </section>
 </main>
 
 <footer>
@@ -209,6 +231,39 @@ footer small{opacity:.7;font-size:12px}
 (function(){
   var form=document.getElementById("lista"), input=document.getElementById("email"),
       msg=document.getElementById("msg"), btn=document.getElementById("enviar");
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    var v=input.value.trim().toLowerCase();
+    msg.className="msg";
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){
+      msg.classList.add("bad");
+      msg.textContent="Escribe un correo válido, por ejemplo nombre@correo.com.";
+      return;
+    }
+    btn.disabled=true; msg.textContent="Enviando…";
+    fetch("https://circulogala.netlify.app/.netlify/functions/club-suscribir",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({email:v,newsletter:true,origen:"lista"})
+    }).then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d};});})
+      .then(function(x){
+        if(!x.ok) throw new Error(x.d && x.d.error ? x.d.error : "Error");
+        input.value="";
+        msg.classList.add("ok");
+        msg.textContent="¡Listo! Te hemos apuntado. Revisa tu correo.";
+      })
+      .catch(function(err){
+        msg.classList.add("bad");
+        msg.textContent=err.message||"No se ha podido apuntar tu correo. Inténtalo más tarde.";
+      })
+      .finally(function(){btn.disabled=false;});
+  });
+})();
+</script>
+<script>
+(function(){
+  var form=document.getElementById("lista2"), input=document.getElementById("email2"),
+      msg=document.getElementById("msg2"), btn=document.getElementById("enviar2");
   form.addEventListener("submit",function(e){
     e.preventDefault();
     var v=input.value.trim().toLowerCase();
