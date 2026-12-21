@@ -56,10 +56,13 @@ p{margin:0}
 .step h3{font-size:18px;text-transform:uppercase;letter-spacing:.06em}
 .step p{color:var(--muted);font-size:15px}
 
-.dos{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.dos > div{background:var(--bg);border-top:1px solid var(--line);padding:24px 0;display:grid;gap:12px;align-content:start}
-.dos h3{font-size:20px;text-transform:uppercase;letter-spacing:.06em}
-.dos ul{margin:0;padding-left:18px;color:var(--muted);display:grid;gap:6px;font-size:15px}
+.dos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.dos > div{display:grid;gap:12px;align-content:start;min-width:0}
+.dos h3{font-size:18px;font-weight:400;letter-spacing:.01em}
+.dos ul{margin:0;padding:0;list-style:none;color:var(--muted);display:grid;font-size:15px}
+.dos li{border-top:1px solid var(--line);padding:10px 0}
+.dos li:last-child{border-bottom:1px solid var(--line)}
+.dos .nota{color:var(--muted);font-size:15px;margin:0}
 
 .faq{display:grid;gap:0;max-width:760px}
 .faq details{border-top:1px solid var(--line);padding:16px 0}
@@ -82,7 +85,8 @@ footer small{opacity:.7;font-size:12px}
 .ej .box svg{width:44%;height:auto}
 .ej h3{font-size:14px;text-transform:uppercase;letter-spacing:.08em;font-weight:500;margin-top:4px}
 .ej small{font-size:12px;color:var(--muted)}
-.calc{margin-top:28px;background:var(--bg);border:1px solid var(--line);padding:24px;display:grid;gap:16px;max-width:640px}
+.calc{margin-top:48px;background:var(--sunk);padding:32px;display:grid;gap:20px}
+.calc h3{font-size:18px;text-transform:uppercase;letter-spacing:.06em;font-weight:400;margin:0}
 .calc label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-family:var(--display);text-transform:uppercase;letter-spacing:.08em;font-size:13px}
 .calc output{font-size:30px;font-weight:300;text-transform:none;letter-spacing:0}
 .calc input[type=range]{width:100%;accent-color:var(--fg)}
@@ -94,7 +98,7 @@ footer small{opacity:.7;font-size:12px}
 @media (max-width:860px){
   .hero{grid-template-columns:1fr;padding-block:44px 40px;gap:32px}
   .steps{grid-template-columns:1fr}
-  .dos{grid-template-columns:1fr}
+  .dos{grid-template-columns:1fr;gap:28px}
   .head nav{display:none}
 }
 .band{background:var(--sunk);border-bottom:1px solid var(--line)}
@@ -165,11 +169,11 @@ footer small{opacity:.7;font-size:12px}
           <li>Te lo envían a casa.</li>
           <li>Lo devuelves en la fecha acordada.</li>
         </ul>
-        <p style="color:var(--muted);font-size:15px">Pagas el alquiler, la tasa de gestión, el envío de ida y, si hace falta, 5 € de limpieza.</p>
+        <p class="nota">Pagas el alquiler, la tasa de gestión, el envío de ida y, si hace falta, 5 € de limpieza.</p>
       </div>
       <div>
         <h3>Si tienes vestidos que ya no usas</h3>
-        <p style="color:var(--muted)">Súbelos, pon tu precio y elige cuándo están disponibles. Revisamos cada prenda antes de publicarla, en 3 días como máximo.</p>
+        <p class="nota">Súbelos, pon tu precio y elige cuándo están disponibles. Revisamos cada prenda antes de publicarla, en 3 días como máximo.</p>
       </div>
       <div>
         <h3>Lo que ofrecemos a las dueñas</h3>
@@ -181,7 +185,7 @@ footer small{opacity:.7;font-size:12px}
       </div>
     </div>
     <div class="calc" aria-labelledby="h-calc">
-      <h3 id="h-calc" style="font-size:18px;text-transform:uppercase;letter-spacing:.06em;font-weight:400">Calcula lo que recibirías</h3>
+      <h3 id="h-calc">Calcula lo que recibirías</h3>
       <label for="precio"><span>Precio de alquiler que pones</span><output id="precioOut">40 €</output></label>
       <input id="precio" type="range" min="10" max="150" step="5" value="40" aria-describedby="fino">
       <div class="res2">
